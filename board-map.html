@@ -59,7 +59,7 @@ if (location.hash) history.replaceState(null, '', location.pathname + location.s
   let timer;
   const mapError = () => { clearTimeout(timer); say('네이버 지도를 불러오지 못했어요. 아래에서 식당을 열 수 있어요.'); };
   window.navermap_authFailure = mapError;
-  window.initBaekmiMap = () => {
+  const renderMap = () => {
     try {
       const m = window.naver.maps;
       const points = pins.map(([, lat, lng]) => new m.LatLng(lat, lng));
@@ -78,6 +78,8 @@ if (location.hash) history.replaceState(null, '', location.pathname + location.s
       say(pins.length + '곳 표시 · 위치가 확인된 식당만 지도에 나와요.');
     } catch { mapError(); }
   };
+  // SDK 콜백이 전역 네임스페이스 설정 전에 동기 호출될 수 있다.
+  window.initBaekmiMap = () => queueMicrotask(renderMap);
   const sdk = document.createElement('script');
   sdk.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' + encodeURIComponent(clientId) + '&callback=initBaekmiMap';
   sdk.async = true;
