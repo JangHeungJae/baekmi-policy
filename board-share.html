@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>백미판 초대</title>
+<style>body{font:16px system-ui,sans-serif;background:#fffcf3;color:#222;padding:32px 18px;max-width:480px;margin:auto}a{display:block;padding:12px 16px;border-radius:10px;width:fit-content;color:#222;background:#ffcf33;font-weight:700;margin:12px 0}a[hidden]{display:none}p{line-height:1.55}</style>
+</head>
+<body>
+<h1>백미판 초대</h1>
+<p id="message">백미 앱에서 받은 백미판을 열 수 있어요.</p>
+<a href="#" id="open" hidden>백미판 앱에서 열기</a>
+<a href="https://play.google.com/store/apps/details?id=com.heungjae.baekmi" rel="noreferrer">Google Play에서 백미 찾기</a>
+<p>처음 설치하셨다면 앱에서 로그인한 뒤 이 링크를 다시 열어 주세요. 앱이 열리지 않으면 카카오톡 등의 메뉴에서 기본 브라우저로 열어 보세요.</p>
+<script>
+const params = new URLSearchParams(location.hash.slice(1));
+const uid = params.get('board') || '';
+const key = params.get('k') || '';
+const valid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(uid) && (!key || /^[0-9a-f]{32}$/i.test(key));
+if (valid) {
+  const anchor = document.getElementById('open');
+  anchor.href = 'baekmi://board/' + uid + (key ? '?k=' + encodeURIComponent(key) : '');
+  anchor.hidden = false;
+} else { document.getElementById('message').textContent = '유효한 백미판 링크가 아니에요. 보낸 분에게 다시 요청해 주세요.'; }
+</script>
+</body>
+</html>
